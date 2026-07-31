@@ -1,6 +1,6 @@
 export type GameMode = "neverHaveIEver" | "charades" | "truthOrDare";
 
-export type Intensity = "mild" | "spicy";
+export type Intensity = "mild" | "medium" | "deep";
 
 export interface Player {
   id: string;
