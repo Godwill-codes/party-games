@@ -30,16 +30,6 @@ export async function loadPlaylist() {
   "one dance drake",
 ];
 
-Two small spelling notes (iTunes search works better with correct spelling, so I fixed these): "Dominik Fike" → Dominic Fike, and "Ayra star" → Ayra Starr (with double r) — both are the artists' actual spellings.
-
-Save the file, test locally to confirm the playlist loads and cycles through properly, then push:
-
-powershell
-git add .
-git commit -m "Update background playlist with new song list"
-git push
-
-Let me know how it sounds once you click Start.
   const results = await Promise.all(queries.map(fetchPreviewUrl));
   playlist = results.filter((url): url is string => url !== null);
 
