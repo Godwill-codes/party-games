@@ -19,21 +19,21 @@ export default function SelectModePage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center p-8">
-      <h1 className="text-3xl font-bold mb-8">Choose a Game</h1>
+   <main className="min-h-screen bg-ink text-paper flex flex-col items-center justify-center p-8">
+  <h1 className="bubble-title text-4xl mb-8">Choose a Game</h1>
 
-      <div className="grid gap-4 w-full max-w-sm">
-        {modes.map((mode) => (
-          <button
-            key={mode.id}
-            onClick={() => chooseMode(mode.id)}
-            className="bg-gray-800 hover:bg-gray-700 rounded-xl p-6 text-left"
-          >
-            <div className="text-xl font-bold">{mode.label}</div>
-            <div className="text-gray-400 text-sm">{mode.description}</div>
-          </button>
-        ))}
-      </div>
-    </main>
+  <div className="grid gap-4 w-full max-w-sm">
+    {modes.map((mode) => (
+      <button
+  key={mode.id}
+  onClick={() => chooseMode(mode.id)}
+  className="bg-charcoal border-4 border-gold hover:bg-ink active:translate-y-1 rounded-xl p-6 text-left transition-transform"
+>
+  <div className="text-xl font-extrabold text-gold">{mode.label}</div>
+  <div className="text-sm font-semibold text-cream opacity-80">{mode.description}</div>
+</button>
+    ))}
+  </div>
+</main>
   );
 }

@@ -26,9 +26,8 @@ const router = useRouter();
   }
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white flex flex-col items-center p-8">
-      <h1 className="text-3xl font-bold mb-6">Who&apos;s Playing?</h1>
-
+    <main className="min-h-screen bg-charcoal text-cream flex flex-col items-center p-8">
+  <h1 className="bubble-title text-4xl mb-6">Who&apos;s Playing?</h1>
       <div className="flex gap-2 mb-6">
         <input
           type="text"
@@ -36,11 +35,11 @@ const router = useRouter();
           onChange={(e) => setNameInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && addPlayer()}
           placeholder="Enter a name"
-          className="px-4 py-2 rounded text-black"
+          className="px-4 py-3 rounded-xl border-4 border-ink text-ink bg-cream font-bold focus:outline-none focus:border-gold"
         />
         <button
           onClick={addPlayer}
-          className="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded font-semibold"
+        className="bg-gold hover:bg-gold-light active:translate-y-1 border-4 border-ink px-6 py-3 rounded-xl font-extrabold text-ink transition-transform"
         >
           Add
         </button>
@@ -50,7 +49,7 @@ const router = useRouter();
         {players.map((player) => (
           <li
             key={player.id}
-            className="flex justify-between items-center bg-gray-800 px-4 py-2 rounded"
+            className="flex justify-between items-center bg-cream text-ink border-4 border-ink px-4 py-3 rounded-xl font-bold"
           >
             <span>{player.name}</span>
             <button
@@ -66,10 +65,10 @@ const router = useRouter();
     {players.length >= 2 && (
   <button
     onClick={() => {
-      localStorage.setItem("players", JSON.stringify(players));
+     localStorage.setItem("players", JSON.stringify(players));
       router.push("/select-mode");
     }}
-    className="mt-8 bg-green-600 hover:bg-green-700 px-6 py-3 rounded font-bold text-lg"
+    className="mt-8 bg-gold hover:bg-gold-light active:translate-y-1 border-4 border-ink px-8 py-4 rounded-xl font-extrabold text-xl text-ink transition-transform"
   >
     Start Game →
   </button>
