@@ -15,7 +15,7 @@ async function fetchPreviewUrl(query: string): Promise<string | null> {
 }
 
 export async function loadPlaylist() {
-  const queries = ["konnichiwa future", "told ya future", "lil demon future"];
+  const queries = ["konnichiwa future", "told my future", "lil demon future"];
   const results = await Promise.all(queries.map(fetchPreviewUrl));
   playlist = results.filter((url): url is string => url !== null);
 
