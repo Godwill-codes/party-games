@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
 import "./globals.css";
+import AudioInitializer from "@/components/AudioInitializer";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -35,7 +36,7 @@ export default function RootLayout({
   lang="en"
   className={`${baloo.variable} ${nunito.variable} h-full antialiased`}
 >
-  <body className="min-h-full flex flex-col">{children}</body>
+  <body className="min-h-full flex flex-col"> <AudioInitializer />{children}</body>
 </html>
   );
 }

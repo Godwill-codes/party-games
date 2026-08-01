@@ -1,0 +1,37 @@
+let audioEl: HTMLAudioElement | null = null;
+let playlist: string[] = [];
+let currentIndex = 0;
+
+async function fetchPreviewUrl(query: string): Promise<string | null> {
+  try {
+    const res = await fetch(
+      `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=1`
+    );
+    const data = await res.json();
+    return data.results?.[0]?.previewUrl ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadPlaylist() {
+  const queries = ["konnichiwa future", "told ya future", "lil demon future"];
+  const results = await Promise.all(queries.map(fetchPreviewUrl));
+  playlist = results.filter((url): url is string => url !== null);
+
+  if (playlist.length === 0) return;
+
+  audioEl = new Audio(playlist[0]);
+  audioEl.addEventListener("ended", playNext);
+}
+
+function playNext() {
+  if (!audioEl || playlist.length === 0) return;
+  currentIndex = (currentIndex + 1) % playlist.length;
+  audioEl.src = playlist[currentIndex];
+  audioEl.play();
+}
+
+export function startPlaying() {
+  audioEl?.play();
+}
