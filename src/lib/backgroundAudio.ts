@@ -15,7 +15,7 @@ async function fetchPreviewUrl(query: string): Promise<string | null> {
 }
 
 export async function loadPlaylist() {
- const queries = [
+const queries = [
   "konnichiwa future",
   "lil demon future",
   "kante davido",
@@ -94,6 +94,9 @@ export async function loadPlaylist() {
   "pardon me lil yachty",
   "over the top smiley drake",
   "wine and dine youngboy never broke again",
+  "by design kid cudi",
+  "escapism fimi remaya",
+  "sin ashes to eden",
 ];
 
   const results = await Promise.all(queries.map(fetchPreviewUrl));
